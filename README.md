@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🛒 Industrial E-Commerce Application (Arizon Digital Assignment)
 
-## Getting Started
+A high-performance, responsive e-commerce platform built with **Next.js 14** and **Tailwind CSS**. This project simulates a real-world industrial parts marketplace, focusing on global state management, server-side data fetching, and a seamless shopping experience.
 
-First, run the development server:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Tech Stack
+* **Framework:** Next.js 14 (App Router)
+* **Styling:** Tailwind CSS (Mobile-first Responsive Design)
+* **State Management:** React Context API
+* **Icons:** Lucide React / Emoji Icons
+* **Language:** JavaScript (ES6+)
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## ✨ Features implemented
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 1. Global Cart System (Context API)
+* **Add to Cart:** Logic to check if an item exists; if so, increments quantity; if not, adds as a new item.
+* **Smart Quantity Adjustments (+/-):** Users can increase or decrease quantities directly in the cart.
+* **Complete Deletion:** A trash/delete action to purge items entirely from the state regardless of quantity.
+* **Dynamic Counter:** The Navbar cart badge updates in real-time across all routes.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 2. Product Architecture
+* **Server-Side Rendering (SSR):** Product data is fetched on the server to ensure high performance and SEO optimization.
+* **Image Scaling Logic:** Implemented a "Container Clamp" strategy using `aspect-square` and `object-contain` to ensure all industrial product images are perfectly aligned and uniform, regardless of their original resolution.
 
-## Deploy on Vercel
+### 3. Responsive UI
+* Fully optimized for Mobile, Tablet, and Desktop using Tailwind’s grid system.
+* Clean, professional "Industrial Blue" and "Gold" color palette inspired by Quality Bearings Online.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📁 Project Structure
+
+```text
+├── app/
+│   ├── cart/            # Dedicated Cart Page (Client Component)
+│   ├── products/
+│   │   └── [id]/        # Dynamic Product Detail Pages (PDP)
+│   ├── layout.js        # Root Layout wrapping CartProvider & Navbar
+│   └── page.js          # Product Listing Page (PLP)
+├── components/
+│   ├── Navbar.js        # Global navigation with cart badge
+│   ├── ProductCard.js   # Individual product grid items
+│   ├── CartItem.js      # Cart row items with logic buttons
+│   └── Footer.js        # Professional company footer
+├── context/
+│   └── CartContext.js   # Centralized State Management
+└── lib/
+    └── getProducts.js   # API / Data fetching logic
